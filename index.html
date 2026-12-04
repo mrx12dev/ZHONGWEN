@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Zhongwen · Learn Chinese free</title>
+    <link rel="icon" type="image/x-icon" href="china.ico" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Figtree:wght@400;600&display=swap">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="#home"><span class="seal han">中</span>Zhongwen</a>
+        <nav id="navMenu" aria-label="Main"><a href="#home">Home</a><a href="#vocabulary">Vocabulary</a><a
+                href="#flashcards">Flashcards</a><a href="#practice">Practice</a><a href="#confusable">Word
+                Groups</a><a href="#about">About us</a></nav>
+        <div class="header-actions">
+            <button class="tg" id="theme" type="button" aria-pressed="false">Dark mode</button>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation"
+                aria-expanded="false">☰</button>
+        </div>
+    </header>
+    <main>
+
+        <section id="home" class="view">
+            <div class="hero">
+                <h1>Learn Chinese, free forever</h1>
+                <p>Study HSK 1 to 4 vocabulary with pinyin and English, then test yourself with quick quizzes. No
+                    sign-up, no payment.</p>
+                <div class="stage">
+                    <svg viewBox="0 0 520 290" role="img" aria-label="中文, zhōngwén, meaning Chinese language">
+                        <text class="draw" x="260" y="205" text-anchor="middle">中文</text>
+                        <text class="py" x="260" y="268" text-anchor="middle">zhōngwén</text>
+                    </svg>
+                </div>
+                <div class="cta"><a class="btn" href="#vocabulary">Start learning</a><a class="btn alt"
+                        href="#practice">Take a quiz</a></div>
+            </div>
+        </section>
+
+        <section id="vocabulary" class="view">
+            <h2>Vocabulary</h2>
+            <div class="tabs" id="vtabs" role="group" aria-label="HSK level"></div>
+            <div class="row"><input type="search" id="vs" placeholder="Search character, pinyin or English"
+                    aria-label="Search" size="32"></div>
+            <label class="meta"><input type="checkbox" id="vnew"> Show only the new words in this level</label>
+            <div class="meta" id="vmeta"></div>
+            <div class="tw">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Pinyin</th>
+                            <th>English</th>
+                            <th>Audio</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="practice" class="view">
+            <h2>Practice</h2>
+            <div class="row">
+                <label>Level <select id="ql">
+                        <option value="1">HSK 1</option>
+                        <option value="2">HSK 2</option>
+                        <option value="3">HSK 3</option>
+                        <option value="4">HSK 4</option>
+                        <option value="5">HSK 5</option>
+                        <option value="6">HSK 6</option>
+                        <option value="7-9">HSK 7-9</option>
+                    </select></label>
+                <label>Quiz <select id="qm">
+                        <option value="hp">Character → pinyin</option>
+                        <option value="he">Character → English</option>
+                        <option value="ph">Pinyin → character</option>
+                        <option value="eh">English → character</option>
+                        <option value="ah">Listen → character</option>
+                    </select></label>
+                <button class="btn" id="qs">Start quiz</button>
+            </div>
+            <div id="quiz" class="q" aria-live="polite">Choose a level and quiz type, then press Start quiz.</div>
+        </section>
+
+        <section id="confusable" class="view">
+            <div class="row" style="justify-content:space-between;margin-bottom:.75rem">
+                <h2 style="margin:0">Word Groups</h2>
+                <button class="btn alt" id="wgquiz-toggle" type="button" aria-pressed="false">Quick quiz</button>
+            </div>
+            <div class="tabs" id="wgtabs" role="group" aria-label="Character group category"></div>
+            <div id="wg-study-wrap">
+                <div class="row"><input type="search" id="wgs" placeholder="Search character, pinyin, meaning or word"
+                        aria-label="Search word groups" size="34"></div>
+                <div class="meta" id="wgmeta"></div>
+                <div class="wg-list" id="wglist"></div>
+            </div>
+            <div id="wg-quiz-wrap" style="display:none">
+                <div id="wgquiz" class="q" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="flashcards" class="view">
+            <h2>Flashcards</h2>
+            <div class="row">
+                <label>Level <select id="fl">
+                        <option value="1">HSK 1</option>
+                        <option value="2">HSK 2</option>
+                        <option value="3">HSK 3</option>
+                        <option value="4">HSK 4</option>
+                        <option value="5">HSK 5</option>
+                        <option value="6">HSK 6</option>
+                        <option value="7-9">HSK 7-9</option>
+                    </select></label>
+                <label><input type="checkbox" id="fnew"> New words only</label>
+                <button class="btn alt" id="fsh" type="button">Shuffle</button>
+            </div>
+            <button class="card" id="fc" type="button" aria-label="Flip card"><span class="big han" id="fh"></span><span
+                    class="cp" id="fp"></span><span class="ce" id="fe"></span></button>
+            <div class="row" style="justify-content:center;margin-top:1rem">
+                <button class="btn alt" id="fprev" type="button">Previous</button>
+                <button class="btn alt spk" id="fsp" type="button">🔊 Listen</button>
+                <button class="btn" id="fnext" type="button">Next</button>
+            </div>
+            <div class="meta" id="fi" style="text-align:center"></div>
+        </section>
+
+        <section id="about" class="view">
+            <h2>About us</h2>
+            <p>Zhongwen (中文) exists for one reason: everyone should be able to learn Chinese without paying for it.
+                Every page, word list and quiz here is free, with no accounts and no ads.</p>
+            <p>Our vocabulary follows the HSK levels 1 to 4, the standard path most learners take, and each word comes
+                with pinyin and an English meaning. Use the Vocabulary page to study and the Practice page to check what
+                stuck.</p>
+            <p>Found a mistake or want a word added? Tell us and we will fix it.</p>
+              <p>Developped By MOHAMED KAMMOU</p>
+
+            <p>Contact us on weChat : mrx-ff</p>
+        </section>
+
+    </main>
+    <footer>Zhongwen · Free Chinese learning for everyone. copyright MRX©.</footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
